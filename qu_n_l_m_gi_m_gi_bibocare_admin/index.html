@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<title>Quản Lý Mã Giảm Giá | BiboCare Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } }
+    ::-webkit-scrollbar { display: none; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#c54b5c","on-secondary":"#ffffff","surface-tint":"#a83547","surface-container-highest":"#e4e2de","surface-container-low":"#f5f3ef","on-primary-container":"#fffbff","primary-fixed-dim":"#ffb2b8","surface-variant":"#e4e2de","on-primary":"#ffffff","inverse-primary":"#ffb2b8","primary-fixed":"#ffdadb","on-surface":"#1b1c1a","primary":"#a43245","on-tertiary-container":"#fffbff","surface":"#fbf9f5","surface-dim":"#dbdad6","surface-container":"#f0eeea","tertiary":"#bb0112","on-tertiary-fixed-variant":"#93000b","secondary-fixed":"#9af3e0","on-surface-variant":"#574143","error":"#ba1a1a","inverse-surface":"#30312e","background":"#fbf9f5","outline":"#8a7172","tertiary-fixed":"#ffdad6","on-error-container":"#93000a","on-secondary-container":"#007162","on-primary-fixed":"#40000e","surface-bright":"#fbf9f5","on-secondary-fixed-variant":"#005045","tertiary-fixed-dim":"#ffb4ab","secondary-container":"#9af3e0","on-background":"#1b1c1a","surface-container-lowest":"#ffffff","secondary":"#006b5d","surface-container-high":"#eae8e4","on-secondary-fixed":"#00201b","on-primary-fixed-variant":"#871c31","secondary-fixed-dim":"#7ed6c4","outline-variant":"#ddbfc1","tertiary-container":"#e02928","error-container":"#ffdad6","on-tertiary":"#ffffff","on-tertiary-fixed":"#410002","inverse-on-surface":"#f2f0ec","on-error":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-mobile":"1rem","margin":"2rem","gutter-mobile":"0.75rem","gutter":"1rem","space-xs":"0.25rem","space-xl":"2.5rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"price-md":["Plus Jakarta Sans"],"price-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"caption":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"price-md":["16px",{"lineHeight":"20px","fontWeight":"700"}],"price-lg":["22px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"caption":["10px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}}</script>
+<link rel="stylesheet" href="../desktop.css?v=4"></head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<aside class="fixed left-0 top-0 min-h-[1024px] w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col min-h-[1024px] overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="h-16 px-space-md flex items-center bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">health_and_safety</span></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary leading-none">BiboCare</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption">Admin</span></div>
+<span class="font-caption text-caption text-on-surface-variant leading-none mt-1">Admin • Ops</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md">
+<div class="space-y-space-xs">
+<p class="px-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tổng quan</p>
+<nav class="space-y-0.5"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../t_ng_quan_qu_n_tr_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span class="font-body-md text-body-md">Tổng quan</span></a></nav>
+</div>
+<div class="space-y-space-xs">
+<p class="px-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Thương mại</p>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_s_n_ph_m_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">medication_liquid</span><span class="font-body-md text-body-md">Sản phẩm</span></a>
+<a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_kho_h_ng_bi_n_ng_t_n_bibocare_admin/index.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body-md text-body-md">Quản lý Kho</span></div><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">3</span></a>
+<a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_n_h_ng_bibocare_admin/index.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body-md text-body-md">Đơn hàng</span></div><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">12 mới</span></a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="../qu_n_l_nh_cung_c_p_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">local_shipping</span><span class="font-body-md text-body-md">Nhà cung cấp</span></a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_kh_ch_h_ng_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body-md text-body-md">Khách hàng</span></a>
+</nav>
+</div>
+<div class="space-y-space-xs">
+<p class="px-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tư vấn &amp; CSKH</p>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_nh_gi_s_n_ph_m_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">rate_review</span><span class="font-body-md text-body-md">Đánh giá</span></a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_y_u_c_u_h_tr_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">support_agent</span><span class="font-body-md text-body-md">Tư vấn Dược sĩ &amp; CSKH</span></a>
+</nav>
+</div>
+<div class="space-y-space-xs">
+<p class="px-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Marketing &amp; Nội dung</p>
+<nav class="space-y-0.5">
+<a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg bg-primary-container text-on-primary-container font-title-md" href="../qu_n_l_m_gi_m_gi_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span class="font-body-md text-body-md">Khuyến mãi &amp; Voucher</span></a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../qu_n_l_b_i_vi_t_c_m_nang_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">article</span><span class="font-body-md text-body-md">Cẩm nang &amp; Tin tức</span></a>
+</nav>
+</div>
+<div class="space-y-space-xs">
+<p class="px-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Hệ thống</p>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../b_o_c_o_doanh_thu_b_n_h_ng_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-body-md text-body-md">Báo cáo &amp; Thống kê</span></a>
+<a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="employees" href="../qu_n_l_t_i_kho_n_nh_n_vi_n_bibocare_admin/index.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-body-md text-body-md">Quản lý nhân viên</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-log" href="../nh_t_k_ho_t_ng_h_th_ng_bibocare_admin/index.html"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-body-md text-body-md">Nhật ký hệ thống</span></div></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="../tr_ng_th_i_t_ng_t_c_ph_n_quy_n_bibocare_admin/index.html"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-md text-body-md">Cài đặt</span></a>
+</nav>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low">
+<div class="flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-caption text-caption text-on-surface">Hệ thống: Bình thường (v2.4.0)</span></div>
+<button class="text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]">help_outline</span></button>
+</div>
+</div>
+</div>
+</aside>
+<div class="pl-[260px]">
+<header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-end"><button type="button" class="admin-menu-toggle" aria-label="Thu gọn menu" aria-expanded="true"><span class="material-symbols-outlined" aria-hidden="true">menu_open</span></button><div class="flex items-center gap-space-sm"><a class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md hover:bg-secondary-fixed transition-colors" href="../trang_ch_desktop_bibocare/index.html" title="Xem Cổng Khách Hàng"><span class="material-symbols-outlined text-[16px]">storefront</span><span>Xem Cửa Hàng ↗</span></a><button id="bibo-notif-btn" class="relative w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-caption text-caption flex items-center justify-center leading-none">5</span></button><button id="bibo-acct-btn" type="button" class="flex items-center gap-space-sm pl-space-sm py-1 pr-1.5 rounded-full hover:bg-surface-container-high transition-colors cursor-pointer"><div class="relative"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="admin-initials">BN</span></div><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span></div><div class="hidden sm:flex flex-col text-left leading-tight"><span class="font-caption text-caption text-on-surface-variant leading-tight">Dược sĩ</span><span class="font-title-md text-title-md text-on-surface leading-tight">Nguyễn Bích Ngọc</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button></div></header>
+<main class="w-full pt-16 bg-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="p-space-lg max-w-[1440px] mx-auto w-full space-y-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Quản Lý Mã Giảm Giá (Coupon)</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Theo dõi mã ưu đãi, hạn mức sử dụng, giá trị đơn tối thiểu và trạng thái hiệu lực.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a href="../qu_n_l_ch_ng_tr_nh_khuy_n_m_i_bibocare_admin/index.html" class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:bg-surface-container-high flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">campaign</span><span>Chiến dịch</span>
+</a>
+<a href="../qu_n_l_banner_trang_ch_bibocare_admin/index.html" class="h-10 px-4 rounded-full bg-surface-container-lowest border border-outline-variant/60 text-on-surface font-label-md text-label-md hover:bg-surface-container-high flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">view_carousel</span><span>Banner Trang Chủ</span>
+</a>
+<a href="../t_o_ch_nh_s_a_m_gi_m_gi_bibocare_admin/index.html" class="h-10 px-5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">add_circle</span><span>Tạo mã giảm giá mới</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Mã Đang Hiệu Lực</span>
+<div class="font-headline-lg text-headline-lg text-secondary mt-2 tabular-nums">2</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Hiển thị trong Kho Voucher khách</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Tổng Lượt Đã Dùng</span>
+<div class="font-headline-lg text-headline-lg text-primary mt-2 tabular-nums">3.942</div>
+<p class="font-caption text-caption text-secondary mt-1">Tháng 05/2025</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Tổng Giá Trị Giảm</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-2 tabular-nums">148.900.000₫</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Trung bình 37.700₫ / đơn</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Sắp Hết Hạn (7 Ngày)</span>
+<div class="font-headline-lg text-headline-lg text-error mt-2 tabular-nums">0</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Cần gia hạn hoặc đóng mã</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-md flex flex-col lg:flex-row lg:items-center justify-between gap-space-md border-b border-surface-container">
+<div class="flex items-center gap-1.5 overflow-x-auto">
+<button data-bibo-handled="1" data-filter-promo class="px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md" type="button">Tất cả (26)</button>
+<button data-bibo-handled="1" data-filter-promo class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md" type="button">Đang hoạt động (18)</button>
+<button data-bibo-handled="1" data-filter-promo class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md" type="button">Đã hết lượt (3)</button>
+<button data-bibo-handled="1" data-filter-promo class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md" type="button">Hết hạn (5)</button>
+</div>
+<select data-promo-kind aria-label="Loại ưu đãi" class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+<option>Tất cả loại giảm giá</option>
+<option>Giảm tiền cố định (VNĐ)</option>
+<option>Giảm theo %</option>
+<option>Miễn phí vận chuyển</option>
+</select>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-label-md text-on-surface uppercase tracking-wider">
+<th class="py-3.5 px-space-md">Mã Coupon</th>
+<th class="py-3.5 px-3">Giá Trị Giảm</th>
+<th class="py-3.5 px-3 text-right">Đơn Tối Thiểu</th>
+<th class="py-3.5 px-3">Giới Hạn Sử Dụng</th>
+<th class="py-3.5 px-3">Ngày Hết Hạn</th>
+<th class="py-3.5 px-3">Trạng Thái</th>
+<th class="py-3.5 px-space-md text-right">Thao Tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<tr data-kind="1" data-promo="active" class="hover:bg-surface-container-low/60">
+<td class="py-3.5 px-space-md">
+<div class="font-mono font-bold text-primary">BIBOVIP50K</div>
+<div class="font-caption text-caption text-on-surface-variant">Ưu đãi thành viên Vàng &amp; Kim Cương</div>
+</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface tabular-nums">50.000₫</td>
+<td class="py-3.5 px-3 text-right tabular-nums">500.000₫</td>
+<td class="py-3.5 px-3 tabular-nums">1.420 / 2.000 lượt</td>
+<td class="py-3.5 px-3 tabular-nums">31/05/2025</td>
+<td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Đang hoạt động</span></td>
+<td class="py-3.5 px-space-md text-right"><div class="inline-flex items-center justify-end gap-1.5"><a href="../t_o_ch_nh_s_a_m_gi_m_gi_bibocare_admin/index.html" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high">Chỉnh sửa</a><button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-error-container/70 text-on-error-container font-label-sm text-label-sm hover:bg-error-container" type="button">Xóa</button></div></td>
+</tr>
+<tr data-kind="2" data-promo="active" class="hover:bg-surface-container-low/60">
+<td class="py-3.5 px-space-md">
+<div class="font-mono font-bold text-primary">MEBECHAO15</div>
+<div class="font-caption text-caption text-on-surface-variant">Khách hàng đơn đầu tiên</div>
+</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface tabular-nums">15% (Tối đa 100.000₫)</td>
+<td class="py-3.5 px-3 text-right tabular-nums">350.000₫</td>
+<td class="py-3.5 px-3 tabular-nums">864 / 1.000 lượt</td>
+<td class="py-3.5 px-3 tabular-nums">15/06/2025</td>
+<td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Đang hoạt động</span></td>
+<td class="py-3.5 px-space-md text-right"><div class="inline-flex items-center justify-end gap-1.5"><a href="../t_o_ch_nh_s_a_m_gi_m_gi_bibocare_admin/index.html" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high">Chỉnh sửa</a><button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-error-container/70 text-on-error-container font-label-sm text-label-sm hover:bg-error-container" type="button">Xóa</button></div></td>
+</tr>
+<tr data-kind="1" data-promo="expired" class="hover:bg-surface-container-low/60">
+<td class="py-3.5 px-space-md">
+<div class="font-mono font-bold text-on-surface-variant">SUABOT430</div>
+<div class="font-caption text-caption text-on-surface-variant">Mã sự kiện Ngày Của Mẹ</div>
+</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface tabular-nums">80.000₫</td>
+<td class="py-3.5 px-3 text-right tabular-nums">1.000.000₫</td>
+<td class="py-3.5 px-3 tabular-nums">500 / 500 lượt</td>
+<td class="py-3.5 px-3 tabular-nums">12/05/2025</td>
+<td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Hết hạn</span></td>
+<td class="py-3.5 px-space-md text-right"><div class="inline-flex items-center justify-end gap-1.5"><button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high" type="button">Nhân bản</button><button class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-error-container/70 text-on-error-container font-label-sm text-label-sm hover:bg-error-container" type="button">Xóa</button></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style id="bibocare-admin-shell-css">
+  aside.bibo-aside-transition, header.bibo-header-transition, .bibo-main-transition {
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  body.bibo-sidebar-collapsed aside {
+    width: 72px !important;
+  }
+  body.bibo-sidebar-collapsed aside .bibo-hide-collapsed,
+  body.bibo-sidebar-collapsed aside nav span:not(.material-symbols-outlined),
+  body.bibo-sidebar-collapsed aside nav p,
+  body.bibo-sidebar-collapsed aside > div > div:first-child span:not(.material-symbols-outlined),
+  body.bibo-sidebar-collapsed aside > div > div:last-child span:not(.material-symbols-outlined),
+  body.bibo-sidebar-collapsed aside .rounded-full.px-2,
+  body.bibo-sidebar-collapsed aside .rounded-full.px-1\.5 {
+    display: none !important;
+  }
+  body.bibo-sidebar-collapsed aside nav a {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.bibo-sidebar-collapsed header {
+    left: 72px !important;
+  }
+  body.bibo-sidebar-collapsed .pl-\[260px\] {
+    padding-left: 72px !important;
+  }
+  @keyframes biboPopIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bibo-popover {
+    animation: biboPopIn 0.16s ease-out;
+  }
+</style>
+<script id="bibocare-admin-runtime">
+(function(){
+  if(window.__biboAdminRuntimeInit) return;
+  window.__biboAdminRuntimeInit = true;
+
+  function toast(msg, type){
+    var el = document.getElementById('bibo-proto-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'bibo-proto-toast';
+      el.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:999999;background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.2);transition:opacity .2s ease;display:flex;align-items:center;gap:8px;max-width:360px;';
+      document.body.appendChild(el);
+    }
+    el.style.background = type === 'error' ? '#b91c1c' : (type === 'success' ? '#047857' : '#0f172a');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(window.__biboToastTimer);
+    window.__biboToastTimer = setTimeout(function(){ el.style.opacity='0'; }, 3000);
+  }
+  window.biboToast = toast;
+
+  // 1. Sidebar Collapse Toggle
+  var aside = document.querySelector('aside');
+  var header = document.querySelector('header');
+  if(aside) aside.classList.add('bibo-aside-transition');
+  if(header) header.classList.add('bibo-header-transition');
+  document.querySelectorAll('.pl-\\[260px\\]').forEach(function(el){ el.classList.add('bibo-main-transition'); });
+
+  var menuBtn = null;
+  if(header){
+    header.querySelectorAll('button').forEach(function(b){
+      if((b.textContent || '').includes('menu_open') || (b.textContent || '').trim() === 'menu'){
+        menuBtn = b;
+      }
+    });
+  }
+  if(menuBtn){
+    if(localStorage.getItem('bibo_admin_collapsed') === '1'){
+      document.body.classList.add('bibo-sidebar-collapsed');
+      var ic = menuBtn.querySelector('.material-symbols-outlined');
+      if(ic) ic.textContent = 'menu';
+    }
+    menuBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var collapsed = document.body.classList.toggle('bibo-sidebar-collapsed');
+      localStorage.setItem('bibo_admin_collapsed', collapsed ? '1' : '0');
+      var ic = menuBtn.querySelector('.material-symbols-outlined');
+      if(ic) ic.textContent = collapsed ? 'menu' : 'menu_open';
+    });
+  }
+
+  // 2. Popover manager (explicit inline display so it never depends on Tailwind JIT)
+  function closeAllPopovers(exceptId){
+    document.querySelectorAll('.bibo-admin-popover').forEach(function(p){
+      if(!exceptId || p.id !== exceptId) p.style.display = 'none';
+    });
+  }
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.bibo-admin-popover') && !e.target.closest('[data-bibo-popover-trigger]')){
+      closeAllPopovers();
+    }
+  });
+
+  // 3. Header Search + Ctrl+K Quick Jump
+  var ADMIN_ROUTES = [
+    { label: 'Tổng quan quản trị', sub: 'Dashboard & KPI thời gian thực', href: '../t_ng_quan_qu_n_tr_bibocare_admin/index.html', icon: 'dashboard' },
+    { label: 'Danh sách Sản phẩm', sub: 'Quản lý mặt hàng, giá bán, tồn kho', href: '../qu_n_l_s_n_ph_m_bibocare_admin/index.html', icon: 'inventory_2' },
+    { label: 'Thêm / Sửa Sản phẩm', sub: 'Trình chỉnh sửa sản phẩm', href: '../th_m_qu_n_tr_chi_ti_t_s_n_ph_m_bibocare_admin/index.html', icon: 'add_box' },
+    { label: 'Quản lý Kho & Nhập xuất', sub: 'Tồn kho, lô hạn sử dụng', href: '../qu_n_l_kho_h_ng_bi_n_ng_t_n_bibocare_admin/index.html', icon: 'warehouse' },
+    { label: 'Quản lý Đơn hàng', sub: 'Xử lý, duyệt & điều phối đơn', href: '../qu_n_l_n_h_ng_bibocare_admin/index.html', icon: 'shopping_bag' },
+    { label: 'Vận chuyển & Giao nhận', sub: 'Theo dõi đơn vị vận chuyển', href: '../qu_n_l_v_n_chuy_n_bibocare_admin/index.html', icon: 'local_shipping' },
+    { label: 'Đổi trả & Hoàn tiền', sub: 'Yêu cầu trả hàng hoàn tiền', href: '../qu_n_l_y_u_c_u_i_tr_bibocare_admin/index.html', icon: 'assignment_return' },
+    { label: 'Quản lý Khách hàng', sub: 'Hồ sơ & phân hạng thành viên', href: '../qu_n_l_kh_ch_h_ng_bibocare_admin/index.html', icon: 'group' },
+    { label: 'Đánh giá & Kiểm duyệt', sub: 'Phê duyệt nhận xét khách hàng', href: '../qu_n_l_nh_gi_s_n_ph_m_bibocare_admin/index.html', icon: 'reviews' },
+    { label: 'Tư vấn Dược sĩ & CSKH', sub: 'Ticket hỗ trợ y tế & khiếu nại', href: '../qu_n_l_y_u_c_u_h_tr_bibocare_admin/index.html', icon: 'support_agent' },
+    { label: 'Khuyến mãi & Voucher', sub: 'Mã giảm giá & điều kiện áp dụng', href: '../qu_n_l_m_gi_m_gi_bibocare_admin/index.html', icon: 'confirmation_number' },
+    { label: 'Chiến dịch Flash Sale', sub: 'Quản lý chiến dịch khuyến mãi', href: '../qu_n_l_ch_ng_tr_nh_khuy_n_m_i_bibocare_admin/index.html', icon: 'campaign' },
+    { label: 'Cẩm nang & Tin tức', sub: 'Bài viết chuyên gia Mẹ & Bé', href: '../qu_n_l_b_i_vi_t_c_m_nang_bibocare_admin/index.html', icon: 'article' },
+    { label: 'Báo cáo & Thống kê', sub: 'Phân tích doanh thu & tăng trưởng', href: '../b_o_c_o_doanh_thu_b_n_h_ng_bibocare_admin/index.html', icon: 'bar_chart' },
+    { label: 'Cài đặt Hệ thống', sub: 'Thiết lập chung & duyệt yêu cầu', href: '../tr_ng_th_i_t_ng_t_c_ph_n_quy_n_bibocare_admin/index.html', icon: 'settings' },
+    { label: 'Nhật ký vận hành', sub: 'Lịch sử thao tác quản trị viên', href: '../nh_t_k_ho_t_ng_h_th_ng_bibocare_admin/index.html', icon: 'history' }
+  ];
+
+  var headerSearch = header ? header.querySelector('input[type="text"], input[type="search"]') : null;
+  if(headerSearch){
+    var searchWrap = headerSearch.parentElement;
+    searchWrap.style.position = 'relative';
+    var searchPop = document.createElement('div');
+    searchPop.id = 'bibo-header-search-pop';
+    searchPop.className = 'bibo-admin-popover bibo-popover';
+    searchPop.style.cssText = 'display:none;position:absolute;left:0;right:0;top:46px;background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.15);border:1px solid #e2e8f0;overflow:hidden;z-index:99999;';
+    searchWrap.appendChild(searchPop);
+    headerSearch.setAttribute('data-bibo-popover-trigger', '1');
+
+    function renderSearchPop(q){
+      var ql = (q || '').trim().toLowerCase();
+      var matches = ADMIN_ROUTES.filter(function(r){
+        return !ql || r.label.toLowerCase().includes(ql) || r.sub.toLowerCase().includes(ql);
+      }).slice(0, 6);
+      var html = '<div style="padding:8px 14px;background:#f8fafc;border-bottom:1px solid #f1f5f9;font-size:11px;font-weight:700;text-transform:uppercase;color:#94a3b8;display:flex;justify-content:space-between;"><span>Đi nhanh tới phân hệ</span><span>↵ Enter để mở</span></div><div style="max-height:280px;overflow-y:auto;">';
+      if(matches.length === 0){
+        html += '<div style="padding:12px 16px;font-size:12px;color:#64748b;">Không tìm thấy phân hệ — đang lọc bảng hiện tại theo "' + ql + '"</div>';
+      } else {
+        matches.forEach(function(m){
+          html += '<a href="' + m.href + '" style="display:flex;align-items:center;gap:12px;padding:10px 16px;text-decoration:none;border-bottom:1px solid #f8fafc;color:#1e293b;">'
+            + '<span class="material-symbols-outlined" style="font-size:18px;color:#a43245;">' + m.icon + '</span>'
+            + '<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:700;color:#1e293b;">' + m.label + '</div><div style="font-size:11px;color:#64748b;">' + m.sub + '</div></div>'
+            + '<span class="material-symbols-outlined" style="font-size:16px;color:#94a3b8;">arrow_forward</span></a>';
+        });
+      }
+      html += '</div>';
+      searchPop.innerHTML = html;
+      searchPop.style.display = 'block';
+    }
+
+    headerSearch.addEventListener('focus', function(){
+      closeAllPopovers('bibo-header-search-pop');
+      renderSearchPop(headerSearch.value);
+    });
+    headerSearch.addEventListener('input', function(){
+      renderSearchPop(headerSearch.value);
+      var q = headerSearch.value.trim().toLowerCase();
+      document.querySelectorAll('tbody tr').forEach(function(tr){
+        tr.style.display = !q || tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+    headerSearch.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        var firstLink = searchPop.querySelector('a');
+        if(firstLink && headerSearch.value.trim()) firstLink.click();
+      } else if(e.key === 'Escape'){
+        searchPop.style.display = 'none';
+        headerSearch.blur();
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+        e.preventDefault();
+        headerSearch.focus();
+      }
+    });
+  }
+
+  // 4. Header Notification Bell, Help, and Account Dropdown
+  if(header){
+    var notifBtn = null, helpBtn = null, acctEl = null;
+    header.querySelectorAll('button').forEach(function(b){
+      var t = (b.textContent || '').trim();
+      if(t.includes('notifications')) notifBtn = b;
+      else if(t.includes('help')) helpBtn = b;
+    });
+    acctEl = document.getElementById('bibo-acct-btn');
+    if(!acctEl){
+      header.querySelectorAll('button, div').forEach(function(d){
+        var txt = (d.textContent || '').replace(/\s+/g, ' ');
+        if(txt.includes('Dược sĩ') && txt.includes('Nguyễn Bích Ngọc') && d.querySelector('.rounded-full') && txt.includes('expand_more')){
+          if(!acctEl || txt.length < acctEl.textContent.length) acctEl = d;
+        }
+      });
+    }
+
+    if(notifBtn){
+      notifBtn.setAttribute('data-bibo-popover-trigger', '1');
+      notifBtn.style.cursor = 'pointer';
+      var notifPop = document.createElement('div');
+      notifPop.id = 'bibo-notif-pop';
+      notifPop.className = 'bibo-admin-popover bibo-popover';
+      notifPop.style.cssText = 'display:none;position:fixed;top:68px;right:140px;width:360px;max-width:calc(100vw - 24px);background:#fff;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,0.18);border:1px solid #e2e8f0;overflow:hidden;z-index:99999;';
+      notifPop.innerHTML = ''
+        + '<div style="padding:12px 16px;background:#f8fafc;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">'
+        + '  <span style="font-size:12px;font-weight:700;color:#1e293b;">Thông báo vận hành (5 mới)</span>'
+        + '  <button type="button" id="bibo-mark-all-read" style="font-size:11px;font-weight:600;color:#a43245;background:none;border:none;cursor:pointer;">Đánh dấu đã đọc</button>'
+        + '</div>'
+        + '<div style="max-height:320px;overflow-y:auto;">'
+        + '  <a href="../qu_n_l_n_h_ng_bibocare_admin/index.html" style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;text-decoration:none;border-bottom:1px solid #f8fafc;">'
+        + '    <span class="bibo-unread-dot" style="width:8px;height:8px;border-radius:999px;background:#e11d48;margin-top:5px;flex-shrink:0;"></span>'
+        + '    <div><div style="font-size:12px;font-weight:700;color:#1e293b;">12 đơn hàng mới cần điều phối gấp</div><div style="font-size:11px;color:#64748b;margin-top:2px;">Đơn #BB-20250518-092 vừa thanh toán VietQR • 2 phút trước</div></div>'
+        + '  </a>'
+        + '  <a href="../qu_n_l_kho_h_ng_bi_n_ng_t_n_bibocare_admin/index.html" style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;text-decoration:none;border-bottom:1px solid #f8fafc;">'
+        + '    <span class="bibo-unread-dot" style="width:8px;height:8px;border-radius:999px;background:#f59e0b;margin-top:5px;flex-shrink:0;"></span>'
+        + '    <div><div style="font-size:12px;font-weight:700;color:#1e293b;">Cảnh báo tồn kho dưới định mức</div><div style="font-size:11px;color:#64748b;margin-top:2px;">Sữa Aptamil Profutura số 1 chỉ còn 8 hộp • 14 phút trước</div></div>'
+        + '  </a>'
+        + '  <a href="../qu_n_l_y_u_c_u_h_tr_bibocare_admin/index.html" style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;text-decoration:none;border-bottom:1px solid #f8fafc;">'
+        + '    <span class="bibo-unread-dot" style="width:8px;height:8px;border-radius:999px;background:#0d9488;margin-top:5px;flex-shrink:0;"></span>'
+        + '    <div><div style="font-size:12px;font-weight:700;color:#1e293b;">Yêu cầu tư vấn Dược sĩ khẩn</div><div style="font-size:11px;color:#64748b;margin-top:2px;">Mẹ Bé Bông hỏi liều Vitamin D3K2 cho trẻ 3 tháng • 26 phút trước</div></div>'
+        + '  </a>'
+        + '  <a href="../qu_n_l_nh_gi_s_n_ph_m_bibocare_admin/index.html" style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;text-decoration:none;">'
+        + '    <span class="bibo-unread-dot" style="width:8px;height:8px;border-radius:999px;background:#6366f1;margin-top:5px;flex-shrink:0;"></span>'
+        + '    <div><div style="font-size:12px;font-weight:700;color:#1e293b;">18 đánh giá sản phẩm đang chờ duyệt</div><div style="font-size:11px;color:#64748b;margin-top:2px;">Có 2 đánh giá kèm ảnh thực tế • 1 giờ trước</div></div>'
+        + '  </a>'
+        + '</div>'
+        + '<a href="../nh_t_k_ho_t_ng_h_th_ng_bibocare_admin/index.html" style="display:block;text-align:center;padding:10px;background:#f8fafc;border-top:1px solid #f1f5f9;font-size:12px;font-weight:700;color:#334155;text-decoration:none;">Xem toàn bộ nhật ký hoạt động →</a>';
+      document.body.appendChild(notifPop);
+      notifBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var isOpen = notifPop.style.display === 'block';
+        closeAllPopovers('bibo-notif-pop');
+        notifPop.style.display = isOpen ? 'none' : 'block';
+      });
+      notifPop.querySelector('#bibo-mark-all-read').addEventListener('click', function(){
+        notifPop.querySelectorAll('.bibo-unread-dot').forEach(function(d){ d.style.opacity = '0.25'; });
+        var badge = notifBtn.querySelector('span:last-child');
+        if(badge && !badge.classList.contains('material-symbols-outlined')) badge.textContent = '0';
+        toast('Đã đánh dấu tất cả thông báo là đã đọc', 'success');
+      });
+    }
+
+    if(helpBtn){
+      helpBtn.setAttribute('data-bibo-popover-trigger', '1');
+      helpBtn.style.cursor = 'pointer';
+      var helpPop = document.createElement('div');
+      helpPop.id = 'bibo-help-pop';
+      helpPop.className = 'bibo-admin-popover bibo-popover';
+      helpPop.style.cssText = 'display:none;position:fixed;top:68px;right:88px;width:288px;background:#fff;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,0.18);border:1px solid #e2e8f0;padding:16px;z-index:99999;';
+      helpPop.innerHTML = ''
+        + '<div style="font-size:12px;font-weight:700;color:#1e293b;margin-bottom:10px;">Trợ giúp Quản trị BiboCare</div>'
+        + '<div style="font-size:12px;color:#475569;display:flex;flex-direction:column;gap:8px;">'
+        + '  <div style="display:flex;justify-content:space-between;"><span>Tìm kiếm nhanh</span><kbd style="padding:2px 6px;background:#f1f5f9;border-radius:6px;font-size:10px;font-family:monospace;">Ctrl + K</kbd></div>'
+        + '  <div style="display:flex;justify-content:space-between;"><span>Trạng thái hệ thống</span><span style="color:#059669;font-weight:600;">● Hoạt động tốt</span></div>'
+        + '  <div style="display:flex;justify-content:space-between;"><span>Hotline kỹ thuật</span><span style="font-weight:600;">1900 636 888</span></div>'
+        + '</div>'
+        + '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;font-size:12px;">'
+        + '  <a href="../tr_ng_th_i_t_ng_t_c_ph_n_quy_n_bibocare_admin/index.html" style="font-weight:600;color:#a43245;text-decoration:none;">Cài đặt hệ thống</a>'
+        + '  <a href="../nh_t_k_ho_t_ng_h_th_ng_bibocare_admin/index.html" style="font-weight:600;color:#475569;text-decoration:none;">Nhật ký</a>'
+        + '</div>';
+      document.body.appendChild(helpPop);
+      helpBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var isOpen = helpPop.style.display === 'block';
+        closeAllPopovers('bibo-help-pop');
+        helpPop.style.display = isOpen ? 'none' : 'block';
+      });
+    }
+
+    if(acctEl){
+      acctEl.style.cursor = 'pointer';
+      acctEl.setAttribute('data-bibo-popover-trigger', '1');
+      var acctPop = document.createElement('div');
+      acctPop.id = 'bibo-acct-pop';
+      acctPop.className = 'bibo-admin-popover bibo-popover';
+      acctPop.style.cssText = 'display:none;position:fixed;top:68px;right:20px;width:256px;background:#fff;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,0.18);border:1px solid #e2e8f0;overflow:hidden;z-index:99999;';
+      acctPop.innerHTML = ''
+        + '<div style="padding:12px 16px;background:#f8fafc;border-bottom:1px solid #f1f5f9;">'
+        + '  <div style="font-size:12px;font-weight:700;color:#1e293b;">Dược sĩ Nguyễn Bích Ngọc</div>'
+        + '  <div style="font-size:11px;color:#64748b;">Admin • ngoc.nguyen@bibocare.vn</div>'
+        + '</div>'
+        + '<div style="padding:6px 0;font-size:12px;">'
+        + '  <a href="../tr_ng_th_i_t_ng_t_c_ph_n_quy_n_bibocare_admin/index.html" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:#334155;text-decoration:none;"><span class="material-symbols-outlined" style="font-size:17px;color:#64748b;">settings</span>Cài đặt &amp; Hồ sơ</a>'
+        + '  <a href="../qu_n_l_t_i_kho_n_nh_n_vi_n_bibocare_admin/index.html" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:#334155;text-decoration:none;"><span class="material-symbols-outlined" style="font-size:17px;color:#64748b;">badge</span>Nhân sự &amp; Phân quyền</a>'
+        + '  <a href="../nh_t_k_ho_t_ng_h_th_ng_bibocare_admin/index.html" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:#334155;text-decoration:none;"><span class="material-symbols-outlined" style="font-size:17px;color:#64748b;">history</span>Nhật ký vận hành</a>'
+        + '  <a href="../trang_ch_desktop_bibocare/index.html" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:#334155;text-decoration:none;"><span class="material-symbols-outlined" style="font-size:17px;color:#64748b;">storefront</span>Về Cửa Hàng BiboCare</a>'
+        + '</div>'
+        + '<div style="border-top:1px solid #f1f5f9;padding:6px 0;font-size:12px;">'
+        + '  <a href="../ng_nh_p_desktop_bibocare/index.html" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:#e11d48;font-weight:600;text-decoration:none;"><span class="material-symbols-outlined" style="font-size:17px;">logout</span>Đăng xuất</a>'
+        + '</div>';
+      document.body.appendChild(acctPop);
+      acctEl.addEventListener('click', function(e){
+        e.stopPropagation();
+        var isOpen = acctPop.style.display === 'block';
+        closeAllPopovers('bibo-acct-pop');
+        acctPop.style.display = isOpen ? 'none' : 'block';
+      });
+    }
+  }
+
+  // 5. Table live search for any page-level search input
+  document.querySelectorAll('input[type="search"], input[placeholder*="Tìm"]').forEach(function(inp){
+    if(inp === headerSearch) return;
+    inp.addEventListener('input', function(){
+      var q = inp.value.trim().toLowerCase();
+      document.querySelectorAll('tbody tr').forEach(function(tr){
+        tr.style.display = !q || tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  });
+
+  // 6. Select-all checkbox
+  document.querySelectorAll('thead input[type="checkbox"]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var tbl = cb.closest('table');
+      if(tbl) tbl.querySelectorAll('tbody input[type="checkbox"]').forEach(function(rcb){
+        if(rcb.closest('tr').style.display !== 'none') rcb.checked = cb.checked;
+      });
+    });
+  });
+
+  // 7. Scoped safe button feedback
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn || btn.hasAttribute('data-bibo-handled')) return;
+    var txt = (btn.innerText || '').trim().toLowerCase();
+    if(/\(\d+[\d.,]*\)/.test(txt) || btn.closest('[role="tablist"]') || btn.hasAttribute('data-tab')) return;
+    if(txt === 'lưu thay đổi' || txt === 'lưu cài đặt' || txt === 'lưu cấu hình' || txt === 'lưu' || txt === 'xuất bản'){
+      toast('Đã lưu thay đổi thành công', 'success');
+    } else if(txt.includes('xuất báo cáo') || txt.includes('xuất dữ liệu') || txt.includes('xuất excel')){
+      toast('Đang xuất tệp dữ liệu báo cáo...', 'success');
+    }
+  });
+})();
+</script>
+<script id="bibocare-admin-list-interactive">
+(function(){
+  if(window.__biboAdminListInit) return;
+  window.__biboAdminListInit = true;
+
+  var tbody = document.querySelector('main table tbody');
+  var rows = tbody ? Array.from(tbody.querySelectorAll('tr')) : [];
+
+  // 1. Universal Filter Tabs (buttons with counts like "(12)" or tab-like pills in filter bars)
+  var tabGroups = new Map();
+  document.querySelectorAll('main button').forEach(function(b){
+    if(b.hasAttribute('data-bibo-handled')) return;
+    var t = (b.textContent || '').trim();
+    if(/\(\d+[\d.,]*\)/.test(t) || /^(tất cả|chờ|đang|đã|hoàn|hủy|bản nháp|xuất bản|sắp hết|hết hàng|vip|thân thiết|mới|khiếu nại)/i.test(t)){
+      if(b.closest('table')) return; // never treat row action buttons as tabs
+      var parent = b.parentElement;
+      if(!tabGroups.has(parent)) tabGroups.set(parent, []);
+      tabGroups.get(parent).push(b);
+    }
+  });
+
+  tabGroups.forEach(function(btns){
+    if(btns.length < 2) return;
+    btns.forEach(function(tb){
+      tb.setAttribute('data-bibo-handled', '1');
+      tb.addEventListener('click', function(){
+        btns.forEach(function(x){
+          x.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+          if(!x.className.includes('bg-surface-container')) x.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        tb.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        tb.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+
+        var label = (tb.textContent || '').replace(/\([^)]*\)/g, '').trim().toLowerCase();
+        var visible = 0;
+        rows.forEach(function(tr){
+          var txt = tr.innerText.toLowerCase();
+          var show = (label === 'tất cả' || txt.includes(label));
+          tr.style.display = show ? '' : 'none';
+          if(show) visible++;
+        });
+        if(window.biboToast && rows.length > 0){
+          window.biboToast('Lọc "' + tb.textContent.trim() + '": ' + visible + ' mục', 'success');
+        }
+      });
+    });
+  });
+
+  // 2. Universal <select> filters
+  document.querySelectorAll('main select:not([data-promo-kind])').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var v = (sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '').trim().toLowerCase();
+      var isAll = v.includes('tất cả') || v.includes('mặc định') || v.includes('chọn');
+      var visible = 0;
+      rows.forEach(function(tr){
+        var clean = v.replace(/^[^:]+:\s*/, '');
+        var show = isAll || tr.innerText.toLowerCase().includes(clean);
+        tr.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      if(window.biboToast) window.biboToast('Đã lọc theo: ' + sel.options[sel.selectedIndex].text, 'success');
+    });
+  });
+
+  // 3. Universal Pagination (1, 2, 3...)
+  document.querySelectorAll('main button').forEach(function(pb){
+    var p = (pb.textContent || '').trim();
+    if(['1','2','3','4','5'].includes(p) && pb.parentElement && pb.parentElement.querySelectorAll('button').length >= 3){
+      pb.setAttribute('data-bibo-handled', '1');
+      pb.addEventListener('click', function(){
+        Array.from(pb.parentElement.querySelectorAll('button')).forEach(function(x){
+          if(['1','2','3','4','5'].includes((x.textContent||'').trim())){
+            x.className = 'w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center';
+          }
+        });
+        pb.className = 'w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center shadow-sm';
+        rows.forEach(function(r, idx){
+          if(p === '1') r.style.display = '';
+          else r.style.display = (idx % 3 === (parseInt(p, 10) % 3)) ? '' : 'none';
+        });
+        if(window.biboToast) window.biboToast('Đang xem trang ' + p, 'success');
+      });
+    }
+  });
+
+  // 4. Universal Row & Toolbar Action Buttons (Duyệt, Ẩn, Khóa, Xóa, Sao chép, Thêm mới)
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('main button');
+    if(!btn || btn.hasAttribute('data-bibo-handled')) return;
+    var t = (btn.textContent || '').trim().toLowerCase();
+    var tr = btn.closest('tr');
+
+    if(t === 'duyệt' || t === 'duyệt đơn' || t === 'phê duyệt' || t === 'kích hoạt'){
+      if(tr){
+        tr.querySelectorAll('span').forEach(function(sp){
+          var st = sp.textContent.trim().toLowerCase();
+          if(st.includes('chờ') || st.includes('tạm') || st.includes('ẩn') || st.includes('nháp')){
+            sp.textContent = 'Đã duyệt';
+            sp.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700';
+          }
+        });
+      }
+      btn.textContent = 'Đã duyệt ✓';
+      btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold cursor-default';
+      if(window.biboToast) window.biboToast('Đã phê duyệt thành công', 'success');
+    } else if(t === 'ẩn' || t === 'tạm ẩn' || t === 'tạm dừng' || t === 'khóa'){
+      if(tr){
+        tr.querySelectorAll('span').forEach(function(sp){
+          var st = sp.textContent.trim().toLowerCase();
+          if(st.includes('hoạt động') || st.includes('đã duyệt') || st.includes('hiển thị') || st.includes('đang')){
+            sp.textContent = t === 'khóa' ? 'Đã khóa' : 'Tạm ẩn';
+            sp.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+          }
+        });
+      }
+      if(window.biboToast) window.biboToast('Đã cập nhật trạng thái thành công', 'success');
+    } else if(t === 'xóa' || t === 'delete'){
+      if(tr){
+        tr.style.opacity = '0.35';
+        setTimeout(function(){ tr.remove(); }, 180);
+      }
+      if(window.biboToast) window.biboToast('Đã xóa bản ghi', 'success');
+    } else if(t.includes('sao chép') || t.includes('copy')){
+      if(window.biboToast) window.biboToast('Đã sao chép vào bộ nhớ tạm', 'success');
+    } else if(t.includes('thêm') || t.includes('tạo mới') || t.includes('tạo danh mục') || t.includes('tạo phiếu') || t.includes('nhập kho')){
+      var m = document.getElementById('bibo-quick-create-modal');
+      if(!m){
+        m = document.createElement('div');
+        m.id = 'bibo-quick-create-modal';
+        m.className = 'fixed inset-0 z-[9999] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4';
+        m.innerHTML = ''
+          + '<div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-4">'
+          + '  <div class="flex items-center justify-between"><h3 class="text-lg font-bold text-slate-900" id="bibo-qc-title">Thêm mới</h3><button type="button" class="bibo-qc-close w-8 h-8 rounded-full hover:bg-slate-100">✕</button></div>'
+          + '  <div class="space-y-3 text-sm">'
+          + '    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tên / Tiêu đề</label><input id="bibo-qc-name" type="text" placeholder="Nhập thông tin..." class="w-full h-10 px-3 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-500"></div>'
+          + '    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú / Mô tả</label><textarea id="bibo-qc-note" rows="2" placeholder="Chi tiết áp dụng..." class="w-full p-3 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-500"></textarea></div>'
+          + '  </div>'
+          + '  <div class="flex justify-end gap-2">'
+          + '    <button type="button" class="bibo-qc-close px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>'
+          + '    <button type="button" id="bibo-qc-save" class="px-5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold shadow-sm">Lưu & Áp dụng</button>'
+          + '  </div>'
+          + '</div>';
+        document.body.appendChild(m);
+        m.querySelectorAll('.bibo-qc-close').forEach(function(c){ c.addEventListener('click', function(){ m.classList.add('hidden'); }); });
+        m.addEventListener('click', function(ev){ if(ev.target === m) m.classList.add('hidden'); });
+        m.querySelector('#bibo-qc-save').addEventListener('click', function(){
+          m.classList.add('hidden');
+          if(window.biboToast) window.biboToast('Đã lưu bản ghi mới thành công!', 'success');
+        });
+      }
+      m.querySelector('#bibo-qc-title').textContent = btn.textContent.trim();
+      m.classList.remove('hidden');
+    } else if(t.includes('in ') || t.includes('xuất')){
+      if(window.biboToast) window.biboToast('Đang chuẩn bị dữ liệu in / xuất tệp...', 'success');
+    }
+  });
+})();
+</script>
+
+
+
+<script src="../desktop-ui.js?v=4.1"></script>
+<script src="../demo-nav.js?v=4"></script>
+</body></html>

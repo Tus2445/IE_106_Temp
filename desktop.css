@@ -1,0 +1,229 @@
+/* Shared desktop styles loaded after the page theme. */
+html { scroll-padding-block: 88px 24px; }
+html:has([data-category-menu-btn]) { scroll-padding-top: 174px; }
+body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #006457 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+body button.opacity-0:focus-visible,
+body .opacity-0:focus-within { opacity: 1; }
+body .text-outline { color: #70595c; }
+body input::placeholder, body textarea::placeholder { color: #705f61; opacity: 1; }
+body :is(main, footer, aside) :is(.text-caption, .text-label-sm, .text-\[10px\], .text-\[11px\]):not(.material-symbols-outlined) {
+  font-size: 12px;
+  line-height: 1.4;
+}
+body :is(main, footer) :is(p, li).text-body-sm { line-height: 1.55; }
+body header .admin-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #a43245;
+  color: white;
+  font: 600 12px/16px 'Plus Jakarta Sans', sans-serif;
+  text-transform: none;
+  white-space: nowrap;
+}
+body header .admin-switch:hover { background: #842336; }
+body header:has([data-category-menu-btn]) > div:first-child { padding-block: 4px; }
+body header:has([data-category-menu-btn]) :is(.text-label-sm, .text-caption) { font-size: 12px; }
+body [data-category-menu-panel] {
+  max-height: calc(100dvh - 178px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+}
+body [data-category-menu-panel] a:focus-visible { background: #edf7f4; }
+body div:has(> label > [name="selected_address"]) {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+body label:has(> [name="selected_address"]) { flex: 1 1 350px; }
+body label:has(> [name="selected_address"]) + div {
+  flex: none;
+  white-space: nowrap;
+  margin-left: auto;
+}
+body [data-shop="gift"] .truncate { white-space: normal; overflow-wrap: anywhere; }
+body [data-shop="gift"] .text-caption { flex-shrink: 0; }
+body [data-shop="remove"], body [data-shop="quick"]:enabled { cursor: pointer; }
+body [data-shop="order"][aria-disabled=true], body button:disabled { cursor: not-allowed; }
+
+/* Desktop checkout and navigation states */
+body .checkout-steps {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin:0 auto;
+  padding:18px 32px;
+  max-width:1152px;
+  list-style:none;
+}
+.checkout-steps li {
+  display:grid;
+  grid-template-columns:34px auto;
+  column-gap:10px;
+  align-items:center;
+  font-size:15px;
+  font-weight:700;
+  color:#716566;
+}
+.checkout-steps li:not(:last-child) { flex:1; grid-template-columns:34px auto 1fr; }
+.checkout-steps li:not(:last-child)::after {
+  content:""; grid-area:1/3/3/4; height:2px; margin-left:14px; background:#dedad6;
+}
+.checkout-steps li.is-done::after { background:#83b8ad; }
+.checkout-steps b { grid-row:1/3; display:grid; place-items:center; border-radius:50%; background:#eae6e3; height:34px; }
+.checkout-steps small { font-size:12px; font-weight:600; }
+.checkout-steps [aria-current] { color:#a43245; }
+.checkout-steps [aria-current] b { background:#a43245; color:white; box-shadow:0 0 0 4px #f6dfe3; }
+.checkout-steps li.is-done { color:#006457; }
+.checkout-steps .is-done b { background:#006457; color:white; box-shadow:none; }
+body main > .context-back {
+  display:block; width:min(100% - 64px,1216px); margin:8px auto 0;
+}
+body .context-back { align-self:flex-start; font-size:14px; font-weight:600; color:#006457; line-height:28px; }
+body .context-back:hover { text-decoration:underline; }
+body main > .checkout-steps + .context-back { max-width:976px; margin:0 auto 12px; }
+body .page-arrow:disabled { opacity:.45; background:#eeeae7; box-shadow:none; cursor:not-allowed; }
+body header nav a[aria-current="page"] { background:#f9e3e6; color:#842336; box-shadow:inset 0 -2px #a43245; }
+body aside a[aria-current="page"] { font-weight:700; box-shadow:inset 3px 0 0 #a43245; }
+body main input:is([type="checkbox"],[type="radio"]) { accent-color:#a43245; }
+body main label:has(input:is([type="checkbox"],[type="radio"]):disabled) { cursor:not-allowed; }
+body main label:has(input:is([type="checkbox"],[type="radio"]):focus-visible) { outline:2px solid #006457; outline-offset:3px; }
+body main label.cursor-pointer.rounded-xl:has(input:checked) { box-shadow:0 0 0 2px #a43245; }
+
+/* P4.2: Center product-card image links inside aspect/fixed boxes without cropping packaging */
+body main a.block.cursor-pointer:has(> img) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+body main a.block.cursor-pointer > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+body main .relative:has(> a.block.cursor-pointer > img) > span.absolute,
+body main .relative:has(> a.block.cursor-pointer > img) > div.absolute:not(:has(button, a)) {
+  pointer-events: none;
+}
+
+#btn-notify-stock { min-width: max-content; padding-inline: 20px; white-space: nowrap; }
+.article-list :is(th,td):not(:first-child) { width: 1%; white-space: nowrap; padding-inline: 9px; }
+.article-list td:first-child { overflow-wrap: anywhere; }
+.article-list td > span.rounded-full { display: inline-flex; }
+@media (max-width: 1399px) {
+  .article-list :is(th,td) { padding-inline: 6px !important; }
+  .article-list td:first-child img { display: none; }
+  .article-list td:last-child > div { flex-direction: column; align-items: end; }
+}
+
+/* Desktop product disclosures and warehouse controls */
+#product-actions {position:sticky;top:64px;z-index:25}
+.bc-fold {margin-block:12px; background:white; border:1px solid #ebe4df; border-radius:14px;padding:12px 16px}
+.bc-fold > summary, #stock-menu summary {list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;color:#00665c;font-size:14px;font-weight:650}
+.bc-fold > summary > div {flex:1;margin:0;padding:0}
+.bc-fold > summary::after,#stock-menu summary::after {content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}
+.bc-fold[open]>summary {margin-bottom:14px}
+.bc-fold[open]>summary::after,#stock-menu[open] summary::after {transform:rotate(225deg);margin-top:4px}
+#stock-menu {position:relative}
+#stock-menu summary {padding:10px 16px;background:#fff;border:1px solid #ded6d3;border-radius:24px}
+#stock-menu>div {position:absolute;top:calc(100% + 6px);right:0;z-index:30;display:grid;gap:4px;width:235px;padding:8px;background:white;border-radius:16px;box-shadow:0 6px 24px #35232924}
+#stock-menu>div>* {background:white;color:#362c2b}
+#stock-menu>div>*:hover {background:#f7f4f1}
+.stock-switch {display:flex;gap:24px;border-bottom:1px solid #ded6d3}
+.stock-switch button {padding:10px 4px;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+.stock-switch button[aria-pressed=true]{color:#a43245;border-color:currentColor}
+#stock-metrics>div {cursor:pointer;border-bottom:3px solid transparent}
+#stock-metrics>div:hover {background:#faf6f4}
+#stock-metrics>div[aria-pressed=true] {border-color:#007367;background:#f2fbf9}
+#stock-history[hidden],#stock-list[hidden]{display:none!important}
+
+#stock-results[hidden], #stock-results + [hidden] {display:none!important}
+
+/* A standalone thumbnail must not consume the space reserved for its caption. */
+body main a.block.cursor-pointer:has(> img.h-44) {height:11rem}
+body main article .space-y-2 > a:has(> img.h-44) + span {display:inline-block}
+body main article:has(img.h-44) h3 {line-height:1.4;overflow-wrap:anywhere}
+.product-admin .stock-cell {white-space:nowrap;width:1%}
+.product-admin .stock-cell > div > span {display:inline-flex;align-items:center}
+.product-admin :is(th,td) {padding-inline:8px}
+body .promo-active,body tr[data-promo=active] td:first-child .font-mono {color:#006448;font-weight:700}
+body .promo-expired,body tr[data-promo=expired] td:first-child .font-mono {color:#635f5e}
+body tr[data-promo] td span.rounded-full {white-space:nowrap;display:inline-flex}
+body tr[data-promo=active] td span.rounded-full.bg-secondary-container {color:#00553f;background:#cdf5e5}
+body tr[data-promo=expired] td span.rounded-full {color:#514d4c;background:#edeae8}
+body tr[data-promo=expired] {background:#faf9f8}
+body header button:has([class*=leading-tight]) {white-space:nowrap}
+#flow-chart {width:100%;height:auto;display:block;max-height:330px}
+#report-head {display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#report-head select {min-width:0}
+#report-head button {white-space:nowrap}
+body main:has(#flow-chart) td span.rounded-full {display:inline-flex;white-space:nowrap}
+body main:has(#flow-chart) .font-headline-lg.tabular-nums {font-size:clamp(20px,1.65vw,28px);white-space:nowrap}
+
+header .admin-menu-toggle {display:grid;place-items:center;width:36px;height:36px;margin-right:auto;flex-shrink:0;border-radius:10px;color:#564547}
+header .admin-menu-toggle:hover {background:#f1eae7;color:#a43245}
+body.bibo-sidebar-collapsed aside p,body.bibo-sidebar-collapsed aside nav a .rounded-full {display:none!important}
+body.bibo-sidebar-collapsed aside > div > div:first-child {padding:0;justify-content:center}
+body.bibo-sidebar-collapsed aside > div > div:first-child .flex-col {display:none}
+body.bibo-sidebar-collapsed aside nav a > div {gap:0}
+body.bibo-sidebar-collapsed aside nav a .material-symbols-outlined {display:inline-flex!important}
+body.bibo-sidebar-collapsed aside nav a {min-height:36px}
+body tr[data-promo=scheduled] td:first-child .font-mono {color:#865300}
+
+/* P10 — compact controls and semantic inventory states */
+body {--available:#006448;--low:#865300;--empty:#ba1a1a;--expiry:#6941a5}
+header .admin-initials {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#b04359;color:white;font-size:12px;font-weight:700;line-height:1}
+body header button:has(.admin-initials) .absolute {right:-2px;bottom:-2px}
+header [data-category-menu-btn][aria-current] {outline:2px solid #006448;outline-offset:2px}
+body :is(#wallet-tabs,[data-filter-promo],.promo-empty) button:focus-visible,body main :is(button,a,[tabindex]):focus-visible {outline:2px solid #006448;outline-offset:2px}
+#wallet-tabs~section[hidden],#wallet-tabs~section article[hidden],main tr[data-promo][hidden],.promo-empty[hidden],.scroll-note[hidden]{display:none!important}
+body :is(#wallet-tabs button,[data-filter-promo]) {background:#f4f2ef;color:#514d4c;white-space:nowrap}
+body :is(#wallet-tabs button,[data-filter-promo]):hover {background:#f7e2e6;color:#842336}
+body :is(#wallet-tabs button,[data-filter-promo])[aria-pressed=true] {background:#a43245;color:white}
+main .promo-toolbar {flex-wrap:wrap;gap:10px}
+.promo-toolbar .promo-search {border:1px solid #ddd3d1;border-radius:10px;padding:9px 12px;min-width:170px;flex:1;font-size:14px}
+.promo-empty {padding:16px;background:white;border-radius:12px;text-align:center}
+.promo-empty button {color:var(--available);font-weight:700;margin-left:12px}
+body tr[data-promo=scheduled] td span.rounded-full {background:#fff0cb;color:var(--low)}
+body tr[data-promo=expired] td span.rounded-full {background:#edeae8;color:#514d4c}
+body.admin-layout main table :is(th,td) :is(span.rounded-full,span.rounded,button,a),body.admin-layout main td:last-child,body main td span.rounded-full {white-space:nowrap;word-break:normal}
+body.admin-layout main td span.rounded-full,body main td span.rounded-full {display:inline-flex;align-items:center}
+body.admin-layout main td :is(a,button) {flex-shrink:0;min-width:max-content}
+body.admin-layout main table td:last-child :is(button,a) {height:auto;min-height:30px}
+body.admin-layout main table td:last-child {width:1%}
+body.admin-layout main table td>div:has(>button+button) {flex-wrap:wrap}
+.scroll-note {font-size:12px;font-weight:600;color:#006448;text-align:right;padding:6px 14px}
+body.admin-layout :is(.product-admin,#stock-list table) :is(td,th):last-child {position:sticky;right:0;background:#fffdfb;box-shadow:-2px 0 3px #45222a0d;z-index:1}
+body.admin-layout :is(.product-admin,#stock-list table) th:last-child {background:#f5f3f0}
+[data-stock-tone=ok] {--tone:var(--available);--wash:#dff6eb;--symbol:'✓'}
+[data-stock-tone=low] {--tone:var(--low);--wash:#fff0cb;--symbol:'△'}
+[data-stock-tone=out] {--tone:var(--empty);--wash:#ffebe8;--symbol:'⊘'}
+[data-stock-tone=expiry] {--tone:var(--expiry);--wash:#f1eaff;--symbol:'◷'}
+body.admin-layout main [data-stock-tone] {color:var(--tone)!important}
+body.admin-layout main [data-stock-tone]:is(.rounded-full,.rounded,.rounded-tl,.stock-label) {background:var(--wash)!important}
+body.admin-layout main .stock-label {display:inline-flex;gap:5px;border-radius:14px;padding:3px 8px;white-space:nowrap;align-items:center}
+body.admin-layout main .stock-label>span.rounded-full {display:none!important}
+body.admin-layout main .stock-label:before,body.admin-layout main td [data-stock-tone].rounded-full:not(.stock-label):before {content:var(--symbol);font-size:15px;font-weight:700;line-height:1;margin-right:3px}
+body.admin-layout main [data-stock-tone] .material-symbols-outlined {color:inherit}
+#stock-metrics>div:nth-child(2),main:has(#flow-chart) .grid>div:nth-child(3){--tone:var(--low);--wash:#fff0cb}
+#stock-metrics>div:nth-child(3){--tone:var(--empty);--wash:#ffebe8}
+#stock-metrics>div:nth-child(4),main:has(#flow-chart) .grid>div:nth-child(4){--tone:var(--expiry);--wash:#f1eaff}
+body.admin-layout :is(#stock-metrics>div:nth-child(n+2),main:has(#flow-chart) .grid>div:nth-child(n+3)) :is(.font-headline-lg,.material-symbols-outlined,.text-primary,.text-tertiary,.text-error){color:var(--tone)}
+body.admin-layout #stock-metrics>div:nth-child(n+2)[aria-pressed=true]{background:var(--wash);border-color:var(--tone)}
+
+#stock-metrics>div {padding:16px}
+#stock-metrics>div>div:last-child {display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:12px}
+#stock-metrics>div:nth-child(n+2) div:has(>.material-symbols-outlined):not(:has(span+span)) {background:var(--wash)}
+body.admin-layout main td .rounded-full[data-stock-tone] {line-height:1.4}
+body.admin-layout main table td button:has(>.material-symbols-outlined:only-child) {min-width:32px}
+body.admin-layout main table td:last-child:has(button) {padding-inline:12px}
+body.admin-layout [role=region]:has(table) {scroll-padding-right:150px}
+body.admin-layout main :is(.product-admin,#stock-list table) td:last-child {box-shadow:-5px 0 8px -5px #55413e55}
