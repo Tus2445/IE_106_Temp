@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9f2"/>
+      <stop offset="100%" stop-color="#f6e6d3"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1b1c1a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="320" height="320" rx="20" fill="url(#bg)"/>
+  <ellipse cx="160" cy="264" rx="82" ry="12" fill="#1b1c1a" opacity="0.07"/>
+  <g filter="url(#sh)"><rect x="144" y="42" width="32" height="22" rx="4" fill="#a43245"/>
+        <rect x="148" y="64" width="24" height="28" fill="#fcd34d"/>
+        <path d="M148,92 L124,120 L124,242 Q124,254 138,254 L182,254 Q196,254 196,242 L196,120 L172,92 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+        <rect x="130" y="138" width="60" height="84" rx="8" fill="#fffbeb"/>
+        <text x="160" y="162" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="800" fill="#a43245">NƯỚC MẮM</text>
+        <text x="160" y="178" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#78350f">CHO BÉ</text>
+        <rect x="138" y="190" width="44" height="18" rx="9" fill="#006b5d"/>
+        <text x="160" y="203" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="700" fill="#ffffff">TÁCH MUỐI</text></g>
+  <rect x="64" y="274" width="192" height="24" rx="12" fill="#ffffff" opacity="0.9"/>
+  <text x="160" y="290" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#78350f">Lê Gia / Bé Ăn Dặm • 60ml</text>
+</svg>

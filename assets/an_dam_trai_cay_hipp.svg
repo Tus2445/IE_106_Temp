@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7faf5"/>
+      <stop offset="100%" stop-color="#e7f3e4"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1b1c1a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="320" height="320" rx="20" fill="url(#bg)"/>
+  <ellipse cx="160" cy="264" rx="82" ry="12" fill="#1b1c1a" opacity="0.07"/>
+  <g filter="url(#sh)"><rect x="136" y="42" width="48" height="20" rx="6" fill="#2e7d32"/>
+        <rect x="148" y="60" width="24" height="14" fill="#d9e5d6"/>
+        <path d="M100,82 Q100,72 114,72 L206,72 Q220,72 220,82 L228,234 Q228,254 206,254 L114,254 Q92,254 92,234 Z" fill="#ffffff" stroke="#c8e6c9" stroke-width="2"/>
+        <rect x="108" y="96" width="104" height="34" rx="10" fill="#2e7d32"/>
+        <text x="160" y="118" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="800" fill="#ffffff">HiPP BIO</text>
+        <circle cx="145" cy="180" r="24" fill="#ef5350" opacity="0.9"/>
+        <circle cx="176" cy="186" r="20" fill="#fbc02d" opacity="0.92"/>
+        <path d="M145,152 Q154,142 162,150" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="160" y="232" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#2e7d32">Trái cây nghiền 100%</text></g>
+  <rect x="64" y="274" width="192" height="24" rx="12" fill="#ffffff" opacity="0.9"/>
+  <text x="160" y="290" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#1b5e20">HiPP Organic • Hữu cơ Đức</text>
+</svg>
