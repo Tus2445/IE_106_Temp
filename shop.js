@@ -241,7 +241,7 @@
       label:page==='tra_c' ? 'Tổng tiền hàng ('+items+' món):' : cash ? 'Giá trị đơn hủy (COD):' : 'Số tiền hoàn lại:',
       refund:cash ? 'Đơn COD chưa thanh toán, không phát sinh hoàn tiền.' : 'Số tiền '+price+' sẽ được hoàn qua '+method+'.',
       method:(cash?'Thanh toán khi nhận hàng (COD)':'Đã thanh toán qua '+method)+(page==='x_c_nh'?' — '+price:''),
-      confirmBadge:cash?'Đã tiếp nhận đơn hàng (COD) • Chuẩn Y Khoa 100%':'Thanh toán thành công qua '+method+' • Chuẩn Y Khoa 100%',
+      confirmBadge:cash?'Đã tiếp nhận đơn hàng (COD)':'Thanh toán thành công qua '+method,
       confirmTitle:cash?'Đã tiếp nhận đơn hàng!':'Thanh toán & đặt hàng thành công!',
       notice: !count ? 'Chọn sản phẩm để nhận ưu đãi vận chuyển.' : 'Đã miễn phí vận chuyển.'+
         (gift?' Tặng kèm khăn ướt Bambo Nature 72 tờ.':''),

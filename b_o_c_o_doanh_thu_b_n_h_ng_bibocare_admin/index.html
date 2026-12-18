@@ -12,7 +12,7 @@
   </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#c54b5c","on-secondary":"#ffffff","surface-tint":"#a83547","surface-container-highest":"#e4e2de","surface-container-low":"#f5f3ef","on-primary-container":"#fffbff","primary-fixed-dim":"#ffb2b8","surface-variant":"#e4e2de","on-primary":"#ffffff","inverse-primary":"#ffb2b8","primary-fixed":"#ffdadb","on-surface":"#1b1c1a","primary":"#a43245","on-tertiary-container":"#fffbff","surface":"#fbf9f5","surface-dim":"#dbdad6","surface-container":"#f0eeea","tertiary":"#bb0112","on-tertiary-fixed-variant":"#93000b","secondary-fixed":"#9af3e0","on-surface-variant":"#574143","error":"#ba1a1a","inverse-surface":"#30312e","background":"#fbf9f5","outline":"#8a7172","tertiary-fixed":"#ffdad6","on-error-container":"#93000a","on-secondary-container":"#007162","on-primary-fixed":"#40000e","surface-bright":"#fbf9f5","on-secondary-fixed-variant":"#005045","tertiary-fixed-dim":"#ffb4ab","secondary-container":"#9af3e0","on-background":"#1b1c1a","surface-container-lowest":"#ffffff","secondary":"#006b5d","surface-container-high":"#eae8e4","on-secondary-fixed":"#00201b","on-primary-fixed-variant":"#871c31","secondary-fixed-dim":"#7ed6c4","outline-variant":"#ddbfc1","tertiary-container":"#e02928","error-container":"#ffdad6","on-tertiary":"#ffffff","on-tertiary-fixed":"#410002","inverse-on-surface":"#f2f0ec","on-error":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-mobile":"1rem","margin":"2rem","gutter-mobile":"0.75rem","gutter":"1rem","space-xs":"0.25rem","space-xl":"2.5rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"price-md":["Plus Jakarta Sans"],"price-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"caption":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"price-md":["16px",{"lineHeight":"20px","fontWeight":"700"}],"price-lg":["22px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"caption":["10px",{"lineHeight":"14px","fontWeight":"500"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}]}}}}</script>
-<link rel="stylesheet" href="../desktop.css?v=4"></head>
+<link rel="stylesheet" href="../desktop.css?v=4"><script src="../revenue.js"></script></head>
 <body class="bg-surface font-body-md text-on-surface antialiased">
 <aside class="fixed left-0 top-0 min-h-[1024px] w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-stitch-vh="min-h-[1024px]===min-h-screen">
 <div class="flex flex-col min-h-[1024px] overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -122,7 +122,7 @@
 <p class="font-caption text-caption text-on-surface-variant"><strong style="color:#a43245">━━ Kỳ hiện tại</strong>　<strong style="color:#006b60">┄┄ Kỳ trước</strong>　·　Số liệu minh họa</p>
 </div>
 </div>
-<div><svg id="revenue-chart" role="img" aria-label="So sánh doanh thu hai kỳ theo triệu đồng" class="w-full" style="max-height:320px;font-size:15px;fill:#534448" viewBox="0 0 960 256"></svg>
+<div><svg id="revenue-chart" role="img" aria-label="So sánh doanh thu hai kỳ theo triệu đồng" class="w-full" style="max-height:320px;font-size:13px;fill:#534448" viewBox="0 0 960 256"></svg>
 </div>
 </div>
 <!-- Top Selling Products -->
@@ -151,7 +151,7 @@
 <td class="py-3 px-space-lg text-right font-price-md text-price-md text-primary tabular-nums">204.610.000₫</td>
 </tr>
 <tr>
-<td class="py-3 px-space-lg font-medium text-on-surface">Túi đi sinh BiboCare 18 món Chuẩn Y Khoa</td>
+<td class="py-3 px-space-lg font-medium text-on-surface">Túi đi sinh BiboCare 18 món</td>
 <td class="py-3 px-3 text-on-surface-variant">Đồ dùng cho Mẹ</td>
 <td class="py-3 px-3 text-right font-semibold tabular-nums">124 bộ</td>
 <td class="py-3 px-space-lg text-right font-price-md text-price-md text-primary tabular-nums">159.960.000₫</td>
@@ -518,35 +518,7 @@
       if (idx === 4) return 'Tháng ' + (4+i);
       return new Date(2025,4,19-count+i).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
     });
-    // Distribute the demo KPI across the selected intervals.
-    function series(sum, pattern) {
-      const weights = labels.map((_,i) => pattern[i % pattern.length] + i/count*0.4);
-      const scale = sum / weights.reduce((a,b)=>a+b);
-      return weights.map(w => w*scale);
-    }
-    const now = series(total,[.65,.78,.72,.88,.81,.97,1.05]);
-    const past = series(previous,[.72,.67,.81,.75,.93,.89,.97]);
-    const step = Math.ceil(Math.max(...now,...past)/4e6);
-    const x = i => 80 + i*832/(count-1);
-    const y = v => 218 - v*184/(4e6*step);
-    const money = v => Math.round(v).toLocaleString('vi-VN')+' ₫';
-    let plot = '<text x="6" y="15">Triệu ₫</text>';
-    for(let j=0;j<=4;j++){
-      const h = 218-j*46;
-      plot += '<path stroke="#e7e3de" d="M70 '+h+'H934"/><text x="60" y="'+(h+5)+'" text-anchor="end">'+j*step+'</text>';
-    }
-    [past,now].forEach((values,k)=>{
-      const color = k ? '#a43245' : '#006b60';
-      plot += '<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+(k?'none':'7 5')+'" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
-      values.forEach((v,i)=>plot+='<circle fill="'+color+'" cx="'+x(i)+'" cy="'+y(v)+'" r="4"/>');
-    });
-    const stride = Math.ceil(count/10);
-    labels.forEach((label,i)=>{
-      if(i===count-1 || (i%stride===0 && count-i>stride))
-        plot+='<text x="'+x(i)+'" y="244" text-anchor="middle">'+label+'</text>';
-      plot+='<rect x="'+(x(i)-14)+'" y="26" width="28" height="198" fill="transparent"><title>'+label+' · Kỳ này '+money(now[i])+' · Kỳ trước '+money(past[i])+'</title></rect>';
-    });
-    document.getElementById('revenue-chart').innerHTML = plot;
+    window.drawBiboRevenue(total, previous, labels);
   }
   if(sel){
     drawRevenue(sel.selectedIndex);
