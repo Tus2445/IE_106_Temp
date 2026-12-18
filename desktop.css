@@ -89,7 +89,7 @@ body .context-back { align-self:flex-start; font-size:14px; font-weight:600; col
 body .context-back:hover { text-decoration:underline; }
 body main > .checkout-steps + .context-back { max-width:976px; margin:0 auto 12px; }
 body .page-arrow:disabled { opacity:.45; background:#eeeae7; box-shadow:none; cursor:not-allowed; }
-body header nav a[aria-current="page"] { background:#f9e3e6; color:#842336; box-shadow:inset 0 -2px #a43245; }
+body header nav[aria-label="Danh mục chính"] a[aria-current="page"] { background:#f9e3e6; color:#842336; font-weight:700; box-shadow:inset 0 -2px #a43245; }
 body aside a[aria-current="page"] { font-weight:700; box-shadow:inset 3px 0 0 #a43245; }
 body main input:is([type="checkbox"],[type="radio"]) { accent-color:#a43245; }
 body main label:has(input:is([type="checkbox"],[type="radio"]):disabled) { cursor:not-allowed; }
@@ -182,7 +182,7 @@ body tr[data-promo=scheduled] td:first-child .font-mono {color:#865300}
 body {--available:#006448;--low:#865300;--empty:#ba1a1a;--expiry:#6941a5}
 header .admin-initials {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#b04359;color:white;font-size:12px;font-weight:700;line-height:1}
 body header button:has(.admin-initials) .absolute {right:-2px;bottom:-2px}
-header [data-category-menu-btn][aria-current] {outline:2px solid #006448;outline-offset:2px}
+header [data-category-menu-btn]:focus-visible {outline:2px solid #006448;outline-offset:2px}
 body :is(#wallet-tabs,[data-filter-promo],.promo-empty) button:focus-visible,body main :is(button,a,[tabindex]):focus-visible {outline:2px solid #006448;outline-offset:2px}
 #wallet-tabs~section[hidden],#wallet-tabs~section article[hidden],main tr[data-promo][hidden],.promo-empty[hidden],.scroll-note[hidden]{display:none!important}
 body :is(#wallet-tabs button,[data-filter-promo]) {background:#f4f2ef;color:#514d4c;white-space:nowrap}
