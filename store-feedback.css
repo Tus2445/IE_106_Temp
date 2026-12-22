@@ -1,0 +1,17 @@
+#store-feedback:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:20px;width:max-content;max-width:680px;background:#103e36;color:white;padding:14px 20px;font-size:14px;font-weight:600;border-radius:14px;box-shadow:0 6px 24px #18282230}
+#store-feedback a{color:#b7ffed;text-decoration:underline;white-space:nowrap}
+main button[data-save-code]{min-width:88px;white-space:nowrap;flex-shrink:0}
+main button[data-save-code]:disabled{background:#d5f4ea;color:#006448;cursor:default}
+.saved-offer{display:grid;gap:8px;justify-items:start;background:white;border:1px solid #cce5dc;border-left:5px solid #00735c;border-radius:12px;padding:16px;font-size:14px}
+.saved-offer strong{color:#006448}
+.saved-offer button{background:#f3efea;color:#48383a;border-radius:20px;padding:7px 14px;font-weight:600}
+main [data-add-product]{cursor:pointer;scroll-margin-top:175px}
+main [data-add-product]:not(:disabled):hover{filter:brightness(.94)}
+main article:has([data-add-product]) .flex.items-baseline:has(.line-through){column-gap:8px;flex-wrap:wrap}
+main article:has([data-add-product]) div.flex.flex-col:has(>button[data-add-product]){row-gap:8px}
+main article:has([data-add-product]) .aspect-square:has(> a.block.cursor-pointer>img){aspect-ratio:1.82;padding:0}
+main article:has([data-add-product]) .aspect-square>a.block.cursor-pointer>img{object-fit:cover;padding:0}
+main article:has([data-add-product]) h3{line-height:1.4}
+main article:has([data-add-product]) .tabular-nums:has(.line-through){gap:8px}
+main section:has(>h2+div>div>button[data-save-code]){scroll-margin-top:180px}
+main [data-save-code]{scroll-margin-top:185px}

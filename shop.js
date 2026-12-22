@@ -51,6 +51,8 @@
   const el = k => document.querySelector('[data-shop="'+k+'"]');
   const show = (k, yes) => { if (el(k)) el(k).style.display = yes ? '' : 'none'; };
   const code = 'BIBOCAREMEBE';
+  const vouchers={BIBOCAREMEBE:[1000000,50000],BIBO50K:[499000,50000],BIBO120K:[1200000,120000],MEIJI60K:[900000,60000],MEIJIMOONY120:[999000,120000],MEIJI40K:[900000,40000]};
+  const activeCode=()=>Object.hasOwn(vouchers,state.voucherCode)?state.voucherCode:code;
   const expiredCodes = new Set(['EXPIRED2024', 'HET_HAN', 'HETHAN', 'BIBO2024', 'OLD50K']);
 
   const message = document.createElement('p');
@@ -118,7 +120,8 @@
     const extrasSum = (state.extras || []).reduce((sum, it) => sum + (it.selected ? it.price * it.qty : 0), 0);
     const subtotal = lines[0] + lines[1] + extrasSum;
     const club = Math.min(75000, Math.round(subtotal*0.05));
-    const discount = state.voucher && subtotal >= 1000000 ? 50000 : 0;
+    const [minimum,amount]=vouchers[activeCode()];
+    const discount = state.voucher && subtotal >= minimum ? amount : 0;
     const saved = club + discount + (subtotal >= 299000 ? 35000 : 0);
     return {lines, extrasSum, subtotal, club, discount, saved, total:subtotal-club-discount};
   }
@@ -140,29 +143,33 @@
       const row = document.createElement('div');
       row.dataset.extraRow = item.id;
       row.className = 'p-6 transition-colors hover:bg-surface-container-low/30 border-b border-surface-container';
+      const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+      const safeName=escape(item.name);
       row.innerHTML = [
         '<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">',
-        '<input data-extra-check="' + idx + '" aria-label="Chọn ' + item.name + '" ' + (item.selected ? 'checked' : '') + ' class="w-5 h-5 rounded text-primary accent-primary cursor-pointer mt-1 sm:mt-0" type="checkbox">',
+        '<input data-extra-check="' + idx + '" aria-label="Chọn ' + safeName + '" ' + (item.selected ? 'checked' : '') + ' class="w-5 h-5 rounded text-primary accent-primary cursor-pointer mt-1 sm:mt-0" type="checkbox">',
         '<div class="relative w-24 h-24 rounded-xl bg-surface-container p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">',
-        '<a class="block cursor-pointer" href="../chi_ti_t_s_n_ph_m_desktop_bibocare/index.html"><img alt="' + item.name + '" class="w-full h-full object-contain" src="' + item.img + '"></a>',
+        '<a class="block cursor-pointer" href="../chi_ti_t_s_n_ph_m_desktop_bibocare/index.html"><img alt="' + safeName + '" class="w-full h-full object-contain" src="' + escape(item.img) + '"></a>',
         '</div>',
         '<div class="flex-1 min-w-0">',
         '<div class="flex items-center gap-2 mb-1 flex-wrap"><span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span> Thêm nhanh</span></div>',
-        '<a class="block hover:text-primary transition-colors cursor-pointer" href="../chi_ti_t_s_n_ph_m_desktop_bibocare/index.html"><h3 class="font-title-md text-title-md text-on-surface font-bold hover:text-primary line-clamp-2">' + item.name + '</h3></a>',
-        '<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Phân loại: <span class="font-semibold text-on-surface">' + item.variant + '</span></p>',
+        '<a class="block hover:text-primary transition-colors cursor-pointer" href="../chi_ti_t_s_n_ph_m_desktop_bibocare/index.html"><h3 class="font-title-md text-title-md text-on-surface font-bold hover:text-primary line-clamp-2">' + safeName + '</h3></a>',
+        '<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Phân loại: <span class="font-semibold text-on-surface">' + escape(item.variant) + '</span></p>',
         '</div>',
         '<div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-4 mt-4 sm:mt-0 pt-3 sm:pt-0">',
         '<div class="text-left sm:text-center sm:w-28"><div class="font-price-md text-price-md text-primary">' + money(item.price) + '</div><div class="font-caption text-caption text-outline line-through">' + money(item.oldPrice) + '</div></div>',
         '<div class="inline-flex items-center bg-surface-container rounded-full p-1">',
-        '<button type="button" data-extra-minus="' + idx + '" aria-label="Giảm số lượng ' + item.name + '" ' + (item.qty <= 1 ? 'disabled' : '') + ' class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>',
+        '<button type="button" data-extra-minus="' + idx + '" aria-label="Giảm số lượng ' + safeName + '" ' + (item.qty <= 1 ? 'disabled' : '') + ' class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px]">remove</span></button>',
         '<span class="w-9 text-center font-title-md text-title-md font-bold text-on-surface">' + item.qty + '</span>',
-        '<button type="button" data-extra-plus="' + idx + '" aria-label="Tăng số lượng ' + item.name + '" ' + (item.qty >= 99 ? 'disabled' : '') + ' class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>',
+        '<button type="button" data-extra-plus="' + idx + '" aria-label="Tăng số lượng ' + safeName + '" ' + (item.qty >= 99 ? 'disabled' : '') + ' class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px]">add</span></button>',
         '</div>',
         '<div class="hidden sm:block text-right sm:w-28 font-price-md text-price-md text-on-surface font-bold">' + money(item.price * item.qty) + '</div>',
-        '<button type="button" data-extra-del="' + idx + '" aria-label="Xóa ' + item.name + ' khỏi giỏ hàng" class="w-8 h-8 rounded-full text-on-surface-variant hover:text-error hover:bg-error-container/30 flex items-center justify-center transition-colors" title="Xóa sản phẩm"><span class="material-symbols-outlined text-[20px]">delete_outline</span></button>',
+        '<button type="button" data-extra-del="' + idx + '" aria-label="Xóa ' + safeName + ' khỏi giỏ hàng" class="w-8 h-8 rounded-full text-on-surface-variant hover:text-error hover:bg-error-container/30 flex items-center justify-center transition-colors" title="Xóa sản phẩm"><span class="material-symbols-outlined text-[20px]">delete_outline</span></button>',
         '</div>',
         '</div>'
       ].join('');
+      if(!item.variant) row.querySelector('p')?.remove();
+      if(!item.oldPrice) row.querySelector('.line-through')?.remove();
       extrasHost.appendChild(row);
     });
 
@@ -236,17 +243,17 @@
       cta:cart ? 'ĐẶT HÀNG ('+price+')' : 'XÁC NHẬN ĐẶT HÀNG — '+price,
       count:cart ? 'Tạm tính ('+count+' sản phẩm đã chọn)' : checkout ? 'Đơn hàng của bạn ('+count+' sản phẩm)' :
         page==='tra_c' ? items+' mặt hàng'+(gift?' (gồm quà tặng)':'') : 'Kiện hàng đã đặt ('+items+' món)',
-      milkOld:money(600000*state.qty[0]), old:money(530000*state.qty[1]), timeline:method,
+      milkOld:money(600000*state.qty[0]), old:money(530000*state.qty[1]), timeline:cash?'thanh toán khi nhận hàng':method,
       lot:lines[0] ? 'Sữa Meiji Hohoemi có hạn dùng đến 08/2028.' : 'Bình sữa Hegen còn nguyên niêm phong.',
-      label:page==='tra_c' ? 'Tổng tiền hàng ('+items+' món):' : cash ? 'Giá trị đơn hủy (COD):' : 'Số tiền hoàn lại:',
-      refund:cash ? 'Đơn COD chưa thanh toán, không phát sinh hoàn tiền.' : 'Số tiền '+price+' sẽ được hoàn qua '+method+'.',
+      label:page==='tra_c' ? 'Tổng tiền hàng ('+items+' món):' : cash ? 'Giá trị đơn hủy:' : 'Số tiền hoàn lại:',
+      refund:cash ? 'Bạn chưa thanh toán nên không có khoản tiền cần hoàn lại.' : 'Số tiền '+price+' sẽ được hoàn qua '+method+'.',
       method:(cash?'Thanh toán khi nhận hàng (COD)':'Đã thanh toán qua '+method)+(page==='x_c_nh'?' — '+price:''),
-      confirmBadge:cash?'Đã tiếp nhận đơn hàng (COD)':'Thanh toán thành công qua '+method,
+      confirmBadge:cash?'Đã tiếp nhận đơn hàng':'Thanh toán thành công qua '+method,
       confirmTitle:cash?'Đã tiếp nhận đơn hàng!':'Thanh toán & đặt hàng thành công!',
       notice: !count ? 'Chọn sản phẩm để nhận ưu đãi vận chuyển.' : 'Đã miễn phí vận chuyển.'+
         (gift?' Tặng kèm khăn ướt Bambo Nature 72 tờ.':''),
       percent:count?'Đạt 100% tiến độ':'0% tiến độ',
-      quick:discount?'BIBOCAREMEBE (Đã áp dụng)':'BIBOCAREMEBE (từ 1 triệu)'
+      quick:discount&&activeCode()===code?'BIBOCAREMEBE (Đã áp dụng)':'BIBOCAREMEBE (từ 1 triệu)'
     };
     lines.forEach((amount,i) => {
       const qty = state.qty[i];
@@ -262,7 +269,7 @@
     if (page==='orders') {
       values.q0='x'+state.qty[0];
       values.q1='x'+state.qty[1];
-      values.method=cash?'COD - Chưa thanh toán':'Đã thanh toán qua '+method;
+      values.method=cash?'Thanh toán khi nhận hàng':'Đã thanh toán qua '+method;
     }
     if (page==='thanh_to_n_ch') {
       delete values.method;
@@ -274,8 +281,29 @@
       const k = node.dataset.shop;
       if (Object.hasOwn(values,k)) node.textContent = values[k];
     });
+    if(!cart && el('item1')){
+      let list=document.querySelector('#extra-summary');
+      if(!list){
+        list=document.createElement('div');
+        list.id='extra-summary';
+        el('item1').after(list);
+      }
+      list.replaceChildren();
+      for(const item of extras.filter(x=>x.selected)){
+        const entry=document.createElement('div');
+        entry.style.cssText='display:flex;gap:12px;justify-content:space-between;font-size:13px;padding:10px 0';
+        const amount=document.createElement('strong');
+        amount.style.whiteSpace='nowrap';
+        amount.textContent=money(item.qty*item.price);
+        entry.append(item.name+' × '+item.qty,amount);
+        list.append(entry);
+      }
+    }
     show('gift',gift);
     show('coupon',discount);
+    document.querySelectorAll('[data-voucher-name]').forEach(n=>n.textContent=activeCode());
+    document.querySelectorAll('[data-voucher-info]').forEach(n=>n.textContent='Giảm '+money(discount)+' cho đơn từ '+money(vouchers[activeCode()][0]));
+    document.querySelectorAll('[data-voucher-summary]').forEach(n=>n.textContent=activeCode()+' (-'+money(discount)+')');
     show('cod',cash);
     if (cart) {
       [0,1,2].forEach(i => {
@@ -316,7 +344,7 @@
         orderBtn.href = count?'../thanh_to_n_desktop_bibocare/index.html':'#';
       }
       if (cartGuide) cartGuide.classList.toggle('hidden', isEmpty || count > 0);
-      if (el('quick')) el('quick').disabled = !!discount;
+      if (el('quick')) el('quick').disabled = !!discount && activeCode()===code;
       show('free',count);
       paintUndoBanner();
     }
@@ -335,7 +363,7 @@
     save();
     render();
     if (state.voucher && !calculate().discount && calculate().subtotal > 0) {
-      setVoucherMsg('Mã BIBOCAREMEBE cần đơn hàng đạt tối thiểu 1.000.000₫.', true);
+      setVoucherMsg('Mã '+activeCode()+' cần đơn tối thiểu '+money(vouchers[activeCode()][0]), true);
     } else if (!state.voucher) {
       message.textContent = '';
     }
@@ -421,7 +449,7 @@
         undoSnapshot = null;
         save();
         render();
-        setVoucherMsg('Đã thêm "' + prod.name + '" vào giỏ hàng.', false);
+        window.dispatchEvent(new CustomEvent('bibo:added',{detail:prod.name}));
       });
     });
     bind(el('delSelected'), () => {
@@ -488,25 +516,27 @@
         setVoucherMsg('Mã voucher "' + input + '" đã hết hạn sử dụng. Vui lòng chọn mã khác.', true);
         return;
       }
-      if (input === 'FREESHIP299K') {
+      if (input === 'GOLDVIPSHIP') return setVoucherMsg('Đơn hàng được miễn phí giao hàng trong bản demo.',false);
+      if (['FREESHIP299K','FREESHIP2H'].includes(input)) {
         if (calculate().subtotal >= 299000) {
           setVoucherMsg('Đơn hàng đã đạt mức miễn phí vận chuyển tự động.', false);
         } else {
-          setVoucherMsg('Mã FREESHIP299K yêu cầu đơn hàng tối thiểu 299.000₫.', true);
+          setVoucherMsg('Mã '+input+' yêu cầu đơn hàng tối thiểu 299.000₫.', true);
         }
         return;
       }
-      if (input !== code) {
+      if (!Object.hasOwn(vouchers,input)) {
         setVoucherMsg('Mã "' + input + '" không hợp lệ hoặc không tồn tại. Gợi ý: BIBOCAREMEBE.', true);
         return;
       }
-      if (calculate().subtotal < 1000000) {
-        setVoucherMsg('Mã BIBOCAREMEBE chưa đủ điều kiện: cần đơn hàng tối thiểu 1.000.000₫.', true);
-        return;
-      }
-      state.voucher = true;
+      const [minimum,amount]=vouchers[input];
+      if (calculate().subtotal < minimum) return setVoucherMsg('Đơn hàng cần đạt tối thiểu '+money(minimum)+'.',true);
+      if(input==='MEIJI40K' && state.method!=='vnpay')return setVoucherMsg('Chọn VNPay khi thanh toán để dùng mã này.',true);
+      if(input.startsWith('MEIJI') && !calculate().lines[0] && !state.extras.some(x=>x.selected&&/meiji/i.test(x.name)))return setVoucherMsg('Chọn sản phẩm Meiji để dùng mã này.',true);
+      state.voucherCode=input;
+      state.voucher=true;
       update();
-      setVoucherMsg('Đã áp dụng mã BIBOCAREMEBE (giảm 50.000₫).', false);
+      setVoucherMsg('Đã áp dụng mã '+input+' (giảm '+money(amount)+').',false);
     }
     bind(el('apply'),apply);
     bind(el('quick'),()=>{ el('code').value=code; apply(); });
@@ -602,10 +632,17 @@
         radio.dispatchEvent(new Event('change',{bubbles:true}));
       }
     }
-    if(el('code')) el('code').value=state.voucher?code:'';
+    if(el('code')) el('code').value=state.voucher?activeCode():'';
+    const fromWallet=new URLSearchParams(location.search).get('voucher');
+    if(cart && fromWallet && el('code')){
+      el('code').value=fromWallet;
+      history.replaceState(null,'',location.pathname);
+      el('code').focus();
+      el('code').scrollIntoView({block:'center'});
+    }
     message.textContent='';
     render();
   }
   restore();
-  window.addEventListener('pageshow',restore);
+  window.addEventListener('pageshow',event=>{if(event.persisted)restore()});
 })();
